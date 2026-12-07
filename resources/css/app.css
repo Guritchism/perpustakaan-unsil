@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+
+    /* Primary Colors - Hijau Unsil */
+    --color-primary-50: #E5F2EE;
+    --color-primary-100: #B8DDD3;
+    --color-primary-200: #8AC7B7;
+    --color-primary-300: #5DAF9A;
+    --color-primary-400: #36957E;
+    --color-primary-500: #147A63;
+    --color-primary-600: #01483A;
+    --color-primary-700: #013C31;
+    --color-primary-800: #012F27;
+    --color-primary-900: #01221D;
+
+    /* Neutral Colors - Abu-abu */
+    --color-neutral-0: #FFFFFF;
+    --color-neutral-50: #F8F9FA;
+    --color-neutral-100: #F1F3F5;
+    --color-neutral-200: #E9ECEF;
+    --color-neutral-300: #DEE2E6;
+    --color-neutral-400: #ADB5BD;
+    --color-neutral-500: #6C757D;
+    --color-neutral-600: #495057;
+    --color-neutral-700: #343A40;
+    --color-neutral-800: #212529;
+    --color-neutral-900: #0D1117;
+
+    /* Semantic Colors */
+    --color-success: #198754;
+    --color-warning: #FFC107;
+    --color-danger: #DC3545;
+    --color-info: #0DCAF0;
+
+    /* Category Badges */
+    --color-badge-novel: #E74C3C;
+    --color-badge-reference: #3498DB;
+    --color-badge-science: #2ECC71;
+    --color-badge-social: #9B59B6;
+    --color-badge-tech: #E67E22;
+    --color-badge-news: #1ABC9C;
+    --color-badge-event: #F39C12;
+    --color-badge-achievement: #D4943A;
+    --color-badge-announcement: #E74C3C;
+    --color-badge-info: #3498DB;
+
+    /* Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.10), 0 8px 10px rgba(0, 0, 0, 0.05);
+
+    /* Transitions */
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 250ms ease-in-out;
+    --transition-slow: 350ms ease-in-out;
+
+    /* Layout Custom Sizes */
+    --width-sidebar-left: 200px;
+    --width-sidebar-right: 260px;
+    --container-max: 1600px;
+
+    /* Custom Marquee Animation */
+    --animate-stats-marquee: statsMarquee 12s linear infinite;
+
+    @keyframes statsMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+}
+
+/* Base Body Styles */
+body {
+    font-family: var(--font-sans);
+    color: var(--color-neutral-700);
+    background-color: var(--color-neutral-0);
+    line-height: 1.6;
+}
+
+.sticky-sidebar {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.sticky-sidebar::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+}
+
+@utility scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Custom Turbo Progress Bar */
+.turbo-progress-bar {
+    height: 3px;
+    background-color: var(--color-primary-600) !important;
+    z-index: 9999;
+}
+
+/* Premium Page Transitions (SPA-like column transition) */
+#page-content {
+    transition: opacity 160ms cubic-bezier(0.4, 0, 0.2, 1), filter 160ms cubic-bezier(0.4, 0, 0.2, 1), transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+#page-content.page-leaving {
+    opacity: 0.97;
+    filter: blur(2px);
+    transform: translateY(6px);
+}
+
+/* Skeleton Loading Pulsing Effect */
+.loading-skeleton {
+    animation: skeleton-pulse 1.2s infinite ease-in-out;
+}
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* Progressive enhancement: hide static indicator pills if JS is active */
+.js-active .nav-active-pill {
+    display: none !important;
+}
+
+/* Hero Reveal Animation */
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-hero-reveal {
+    animation: heroReveal 400ms ease-out forwards;
+    opacity: 0; /* Initial state before animation starts */
+}
+
+/* Section Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 350ms ease-out, transform 350ms ease-out;
+}
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Hover Lift Consistency */
+.card-hover-lift {
+    transition: transform 250ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out !important;
+}
+.card-hover-lift:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* Button Micro Interaction (Press Effect) */
+button,
+.btn-interactive,
+a.btn-interactive {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+button:hover,
+.btn-interactive:hover {
+    transform: translateY(-1px);
+}
+button:active,
+.btn-interactive:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Search Bar Wrapper Focus */
+.search-bar-wrapper {
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.search-bar-wrapper:focus-within {
+    border-color: var(--color-primary-500) !important;
+    box-shadow: 0 0 0 3px rgba(20, 122, 99, 0.25) !important;
+}
+
+/* Gallery Hover Scale (Scale 1.03, Transition 250ms) */
+button[onclick*="openLightbox"] img {
+    transition: transform 250ms ease-out !important;
+}
+button[onclick*="openLightbox"]:hover img {
+    transform: scale(1.03) !important;
+}
+
+/* External Link Panah Shift */
+.external-link svg {
+    transition: transform 200ms ease-out !important;
+}
+.external-link:hover svg {
+    transform: translate(2px, -2px) !important;
+}
+
+/* Section Anchor Scroll Margin Top */
+section[id],
+div[id].scroll-mt-24 {
+    scroll-margin-top: 6rem;
+}
+
+/* Reduced Motion Support (Accessibility first) */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .page-enter,
+    .reveal,
+    .animate-hero-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+    .card-hover-lift,
+    .card-hover-lift:hover,
+    button,
+    .btn-interactive,
+    button:hover,
+    .btn-interactive:hover,
+    button:active,
+    .btn-interactive:active,
+    button[onclick*="openLightbox"] img,
+    button[onclick*="openLightbox"]:hover img,
+    .external-link svg,
+    .external-link:hover svg {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
